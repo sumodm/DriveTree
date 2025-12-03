@@ -27,9 +27,11 @@ function generateDriveTreeFromForm(folderId, level, skipExtensions, skipFolders,
 
 function generateDriveTree(rootFolderId, maxLevel, extensions, skipFolders, showFiles) {
   var folder;
+  var rootFolderName = "";
   if(rootFolderId){
     try{
       folder = DriveApp.getFolderById(rootFolderId);
+      rootFolderName = folder.getName();
     } catch(e) {
         var ss = SpreadsheetApp.getActiveSpreadsheet();
         var sheet = ss.getActiveSheet();
@@ -48,7 +50,7 @@ function generateDriveTree(rootFolderId, maxLevel, extensions, skipFolders, show
   var sheet = ss.getActiveSheet();
   sheet.clearContents();
 
-  var header = "Drive Tree";
+  var header = rootFolderName ? "📂 " + rootFolderName : "Drive Tree";
   if (maxLevel >= 0) {
     header += " (Level " + maxLevel + ")";
   }
